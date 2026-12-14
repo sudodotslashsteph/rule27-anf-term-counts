@@ -1,0 +1,16 @@
+rule 27 t=0 terms=1 degree=1
+rule 27 t=1 terms=4 degree=2
+rule 27 t=2 terms=9 degree=4
+rule 27 t=3 terms=12 degree=5
+rule 27 t=4 terms=25 degree=6
+rule 27 t=5 terms=28 degree=7
+rule 27 t=6 terms=57 degree=8
+rule 27 t=7 terms=60 degree=9
+rule 27 t=8 terms=121 degree=10
+rule 27 t=9 terms=124 degree=11
+rule 27 t=10 terms=249 degree=12
+rule 27 t=11 terms=252 degree=13
+
+real	0m5.421s
+user	0m4.926s
+sys	0m0.816s

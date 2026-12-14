@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this sequence, proof or code, please cite it as below."
+title: "Rule 27, term by term: the number of terms in the algebraic normal form of elementary cellular automaton Rule 27"
+authors:
+  - family-names: Prime
+    given-names: Steph
+    affiliation: Old Well Labs
+    email: steph@mishmesh.net
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/sudodotslashsteph/rule27-anf-term-counts"
+keywords:
+  - cellular automata
+  - Rule 27
+  - algebraic normal form
+  - GF(2)
+  - integer sequence
+  - Lean 4
+abstract: >-
+  The centre cell of elementary cellular automaton Rule 27, written after t steps
+  as a polynomial mod 2 in independent starting bits, has 2^(m+3) - 7 terms at
+  t = 2m and 2^(m+3) - 4 terms at t = 2m + 1, and degree t + 2 for t >= 2.
+  Includes a two-page proof, a Lean 4 proof of the counts and degree at every
+  time, a second independent computation, and a b-file to n = 1000.

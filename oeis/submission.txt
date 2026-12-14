@@ -1,0 +1,44 @@
+NEW sequence -- draft (Dec 14 2026). Steph checked: not in OEIS as of Dec 14 2026.
+Nothing here has been submitted. Field names follow the OEIS new-sequence form.
+
+NAME (reword if you like):
+Number of terms in the algebraic normal form over GF(2) of the center cell of elementary cellular automaton Rule 27 after n steps, starting from independent cells.
+
+DATA:
+1, 4, 9, 12, 25, 28, 57, 60, 121, 124, 249, 252, 505, 508, 1017, 1020, 2041, 2044, 4089, 4092, 8185, 8188, 16377, 16380, 32761, 32764, 65529, 65532, 131065, 131068, 262137, 262140, 524281, 524284, 1048569, 1048572, 2097145, 2097148, 4194297, 4194300
+
+OFFSET:
+0,2
+
+FORMULA:
+a(2m) = 2^(m+3) - 7, a(2m+1) = 2^(m+3) - 4 for m >= 0.
+(Possible further lines for you to check before adding: a(n) = a(n-2) + 2^(floor(n/2)+2) for n >= 2; G.f. if you want one.)
+
+EXAMPLE (facts; word it yourself):
+After 2 steps the cell at site 1, writing a,b,c,d,e for the bits at sites -1..3, is
+b + ac + bc + acd + bcd + ce + ace + cde + acde, which has 9 terms, so a(2) = 9.
+
+COMMENTS (OEIS requires these in your own words). Facts:
+- The degree of the polynomial is n+2 for n >= 2.
+- Proof idea: a cell and its right-hand neighbour two steps later differ only on a
+  growing pattern of 10 pairs whose terms each contain a variable the earlier cell
+  never sees, so the counts add, and that pattern has a power-of-2 count.
+- Both the counts and the degree are proved in Lean 4 (core only, no sorry).
+
+PROG (Python; fine to include since it is code, not a comment):
+def a(n):
+    m, r = divmod(n, 2)
+    return 2**(m+3) - (4 if r else 7)
+
+LINKS:
+Steph Prime, <a href="https://github.com/sudodotslashsteph/rule27-anf-term-counts">Rule 27, term by term</a>, GitHub, Dec 2026 (written proof, Lean proof, Wolfram notebook). (Or the Zenodo DOI once there is one.)
+
+CROSSREFS:
+To fill in (for example the Rule 27 triangle entry, if there is one).
+
+KEYWORDS:
+nonn,easy
+
+Check the formula line against the data before pasting (both agree for n = 0..39 here).
+
+B-FILE: data/b-file.txt in this repo (n = 0..1000). OEIS names it bNNNNNN.txt once the A-number is assigned.

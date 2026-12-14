@@ -1,5 +1,7 @@
 # Rule 27: the number of terms in one cell's polynomial
 
+[![DOI](https://zenodo.org/badge/github/1496846858.svg)](https://doi.org/10.5281/zenodo.25210306)
+
 Run the elementary cellular automaton **Rule 27** from independent starting bits,
 and write the center cell after *t* steps as a polynomial mod 2 in those bits (its
 algebraic normal form, ANF). Count the terms:

@@ -4,11 +4,12 @@ Nothing here has been submitted. Field names follow the OEIS new-sequence form.
 NAME (reword if you like):
 Number of terms in the algebraic normal form over GF(2) of the center cell of elementary cellular automaton Rule 27 after n steps, starting from independent cells.
 
-DATA:
-1, 4, 9, 12, 25, 28, 57, 60, 121, 124, 249, 252, 505, 508, 1017, 1020, 2041, 2044, 4089, 4092, 8185, 8188, 16377, 16380, 32761, 32764, 65529, 65532, 131065, 131068, 262137, 262140, 524281, 524284, 1048569, 1048572, 2097145, 2097148, 4194297, 4194300
+DATA (about 260 characters, as the Style Sheet asks):
+1, 4, 9, 12, 25, 28, 57, 60, 121, 124, 249, 252, 505, 508, 1017, 1020, 2041, 2044, 4089, 4092, 8185, 8188, 16377, 16380, 32761, 32764, 65529, 65532, 131065, 131068, 262137, 262140, 524281, 524284, 1048569, 1048572, 2097145, 2097148, 4194297, 4194300, 8388601
 
 OFFSET:
-0,2
+0
+(The server adds the second number itself.)
 
 FORMULA:
 a(2m) = 2^(m+3) - 7, a(2m+1) = 2^(m+3) - 4 for m >= 0.
@@ -25,13 +26,14 @@ COMMENTS (OEIS requires these in your own words). Facts:
   never sees, so the counts add, and that pattern has a power-of-2 count.
 - Both the counts and the degree are proved in Lean 4 (core only, no sorry).
 
-PROG (Python; fine to include since it is code, not a comment):
-def a(n):
+PROG (code, so it can be pasted as is; ~~~~ signs it):
+(Python)
+def a(n):  # ~~~~
     m, r = divmod(n, 2)
     return 2**(m+3) - (4 if r else 7)
 
 LINKS:
-Steph Prime, <a href="https://github.com/sudodotslashsteph/rule27-anf-term-counts">Rule 27, term by term</a>, GitHub, Dec 2026 (written proof, Lean proof, Wolfram notebook). (Or the Zenodo DOI once there is one.)
+Steph Prime, <a href="https://doi.org/10.5281/zenodo.25210306">Rule 27, term by term</a>, Zenodo, Dec 2026 (written proof, Lean proof, Wolfram notebook, code).
 
 CROSSREFS:
 To fill in (for example the Rule 27 triangle entry, if there is one).
@@ -39,6 +41,8 @@ To fill in (for example the Rule 27 triangle entry, if there is one).
 KEYWORDS:
 nonn,easy
 
-Check the formula line against the data before pasting (both agree for n = 0..39 here).
+Check the formula line against the data before pasting (they agree here).
 
-B-FILE: data/b-file.txt in this repo (n = 0..1000). OEIS names it bNNNNNN.txt once the A-number is assigned.
+B-FILE: data/b-file.txt in this repo (n = 0..1000). Upload it after the sequence has its A-number:
+edit the entry, use the upload box in the Links section, name it bNNNNNN.txt with your A-number,
+and add the link line: Steph Prime, <a href="/ANNNNNN/bNNNNNN.txt">Table of n, a(n) for n = 0..1000</a>

@@ -6,7 +6,7 @@ in this folder; it takes about 10 s and ends with the axiom audit.
 
 A cone of Rule 27 is indexed by its leftmost initial position, as in
 `Rule27.lean`: `cone x t j` reads the initial bits `x j, …, x (j + 2t)`, so
-`cone x t 0` is the centre cell after `t` steps, in the `2t+1` variables
+`cone x t 0` is the center cell after `t` steps, in the `2t+1` variables
 `x 0, …, x (2t)`.
 
 `cnt n f` is the number of monomials in the algebraic normal form (ANF) of `f`
@@ -40,7 +40,7 @@ def cone (x : Nat → Bool) : Nat → Nat → Bool
   | t + 1, j => localRule (cone x t j) (cone x t (j+1)) (cone x t (j+2))
 
 /-- One update of a row. Output `j` is the new value of the cell whose left
-neighbour is input `j`. -/
+neighbor is input `j`. -/
 def stepRow (x : Nat → Bool) : Nat → Bool := fun j => localRule (x j) (x (j+1)) (x (j+2))
 
 def cons (b : Bool) (x : Nat → Bool) : Nat → Bool
@@ -434,7 +434,7 @@ theorem counts_even : ∀ m, N (2*m+2) + 7 = 2^(m+4)
       show m + 1 + 4 = (m + 4) + 1 from rfl, Nat.pow_succ (n := 2) (m := m + 4)]
     omega
 
-/-- **Main theorem.** The centre cell of Rule 27 after `t` steps on independent
+/-- **Main theorem.** The center cell of Rule 27 after `t` steps on independent
 bits has `2^(m+3) - 7` ANF terms at `t = 2m` and `2^(m+3) - 4` at `t = 2m+1`. -/
 theorem rule27_counts (m : Nat) :
     N (2*m) = 2^(m+3) - 7 ∧ N (2*m+1) = 2^(m+3) - 4 := by
@@ -643,7 +643,7 @@ theorem dg_Qeven (m : Nat) : dg (2*(2*m+2)+5) (Qeven m) = 2*m+7 := by
   unfold bump
   split <;> omega
 
-/-- One more than the degree of the centre cell at time `t`. -/
+/-- One more than the degree of the center cell at time `t`. -/
 def D (t : Nat) : Nat := dg (2*t+1) (fun x => cone x t 0)
 
 theorem D2 : dg 5 (fun x => cone x 2 0) = 5 := by decide
@@ -689,7 +689,7 @@ theorem degree_eq : ∀ m, D (2*m+2) = 2*m+5 ∧ D (2*m+3) = 2*m+6
         show 2*(2*m+3)+5 = 2*(2*(m+1)+1)+5 by omega, dg_Podd]
       omega
 
-/-- **Degree theorem.** For `t ≥ 2` the centre cell has ANF degree `t + 2`
+/-- **Degree theorem.** For `t ≥ 2` the center cell has ANF degree `t + 2`
 (`dg` stores degree + 1). -/
 theorem rule27_degree (t : Nat) (ht : 2 ≤ t) : D t = t + 3 := by
   obtain ⟨m, rfl | rfl⟩ : ∃ m, t = 2*m+2 ∨ t = 2*m+3 :=

@@ -2,11 +2,11 @@
 """Count the terms of one cell's algebraic normal form (ANF) for an elementary CA.
 
 Start from 2t+1 free bits x_{-t}..x_t on the line, run elementary rule R for t
-steps, and write the centre cell as a polynomial mod 2 in those bits. This
+steps, and write the center cell as a polynomial mod 2 in those bits. This
 prints the number of monomials and the degree for t = 0..T.
 
 Method (independent of ca-research's gf2_checks.py and of the Lean proofs):
-build the centre cell's truth table over all 2^(2t+1) inputs with numpy, then
+build the center cell's truth table over all 2^(2t+1) inputs with numpy, then
 apply the binary Moebius transform, which turns a truth table into ANF
 coefficients. No polynomial algebra is used.
 
@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 
-def centre_truth_table(rule, t):
+def center_truth_table(rule, t):
     n = 2 * t + 1
     idx = np.arange(1 << n, dtype=np.uint32)
     cells = [((idx >> j) & 1).astype(np.uint8) for j in range(n)]
@@ -51,7 +51,7 @@ def main():
     rule = int(sys.argv[1])
     tmax = int(sys.argv[2]) if len(sys.argv) > 2 else 8
     for t in range(tmax + 1):
-        truth, n = centre_truth_table(rule, t)
+        truth, n = center_truth_table(rule, t)
         coeffs = anf(truth, n)
         support = np.nonzero(coeffs)[0]
         degree = int(popcount(support).max()) if len(support) else -1

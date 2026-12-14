@@ -20,7 +20,7 @@ b + ac + bc + acd + bcd + ce + ace + cde + acde, which has 9 terms, so a(2) = 9.
 
 COMMENTS (OEIS requires these in your own words). Facts:
 - The degree of the polynomial is n+2 for n >= 2.
-- Proof idea: a cell and its right-hand neighbour two steps later differ only on a
+- Proof idea: a cell and its right-hand neighbor two steps later differ only on a
   growing pattern of 10 pairs whose terms each contain a variable the earlier cell
   never sees, so the counts add, and that pattern has a power-of-2 count.
 - Both the counts and the degree are proved in Lean 4 (core only, no sorry).

@@ -25,7 +25,7 @@ t steps: ",
 Cell[TextData[{
  "This notebook computes those polynomials, finds the reason for the pattern, \
 and draws it. The short version: ",
- StyleBox["compare a cell with its right-hand neighbour two steps later.",
+ StyleBox["compare a cell with its right-hand neighbor two steps later.",
   FontWeight->Bold],
  " The two almost always agree. They differ only on a pattern of ",
  Cell[BoxData[Cell["10",
@@ -55,7 +55,7 @@ proof is in ",
 Cell["1. The rule as a polynomial", "Section",ExpressionUUID->"784028f3-540e-4d40-914e-9455e7a0765b"],
 
 Cell[TextData[{
- "Rule 27 looks at left, centre and right cells ",
+ "Rule 27 looks at left, center and right cells ",
  StyleBox["p",
   FontSlant->Italic],
  ", ",
@@ -139,8 +139,8 @@ Cell[TextData[{
  " = 1 it is 1 + ",
  StyleBox["p",
   FontSlant->Italic],
- ". The right neighbour chooses whether the cell copies its own complement or \
-its left neighbour's. "
+ ". The right neighbor chooses whether the cell copies its own complement or \
+its left neighbor's. "
 }], "Text",ExpressionUUID->"eab48535-bcd2-314b-b08a-30c12ab2a139"],
 
 Cell[BoxData[{
@@ -166,7 +166,7 @@ Cell[BoxData[{
        RowBox[{"27", ",", "3"}], "]"}], " ", "@@", " ", "#"}]}], " ", "&"}]}],
    "]"}]}], "Input",ExpressionUUID->"0f598206-362b-2f46-9d88-e2b996dc0caa"],
 
-Cell["2. The centre cell after t steps", "Section",ExpressionUUID->"54b7086b-b5e7-8842-8673-30d5f02a4088"],
+Cell["2. The center cell after t steps", "Section",ExpressionUUID->"54b7086b-b5e7-8842-8673-30d5f02a4088"],
 
 Cell[TextData[{
  "Start with independent bits ",
@@ -175,7 +175,7 @@ Cell[TextData[{
  "[-t], \[Ellipsis], ",
  StyleBox["x",
   FontSlant->Italic],
- "[t], apply the rule t times, and keep the centre cell. ",
+ "[t], apply the rule t times, and keep the center cell. ",
  Cell[BoxData[Cell["toPoly",
    Background->None,ExpressionUUID->"56f34184-1c73-f54e-bbca-126737a4f94c"]], 
   "InlineCode",ExpressionUUID->"0c70e928-7ffb-bc4f-9c4a-38297ac726d3"],
@@ -403,7 +403,7 @@ Cell[BoxData[
 "d768728d-aaf5-4045-881f-3d487a7de240"],
 
 Cell["\<\
-The counts sit on two parallel exponential tracks (grey lines), one for even \
+The counts sit on two parallel exponential tracks (gray lines), one for even \
 t and one for odd t. From t = 2 on, the degree climbs by exactly one per step. \
 \>", "Text",ExpressionUUID->"3acb5ada-60a0-164d-84ae-eb092b5a0c38"],
 
@@ -588,7 +588,7 @@ D->"aa82ada7-18a4-174a-8ebe-18001e5a398b"],
 Cell["\<\
 Each step of the rule turns a P into a Q, and each Q into a P with one more \
 pair. Drawn row by row for t = 1 to 9 (black = 1, white = 0, orange = the two \
-bits that must differ, grey = free; the red outline is site t + 1): \
+bits that must differ, gray = free; the red outline is site t + 1): \
 \>", "CodeText",ExpressionUUID->"10313de2-6625-c34e-8095-a5b2e034ca2f"],
 
 Cell[BoxData[{
@@ -1039,7 +1039,7 @@ every m, and ",
    Background->None,ExpressionUUID->"5e0be246-d69f-4d4f-9218-2c8cbff78044"]], 
   "InlineCode",ExpressionUUID->"0eec931f-a4a3-2f41-9cb2-3b281548a43e"],
  " gives degree t + 2 for every t \[GreaterEqual] 2. Here N(t) is the ANF \
-term count of the centre cell after t steps, computed by the \
+term count of the center cell after t steps, computed by the \
 M\[ODoubleDot]bius recursion: peel one variable, then count the part without \
 it plus the XOR part with it.\n\n",
  "The proof follows section 5: ",
@@ -1082,7 +1082,7 @@ depend only on the axioms ",
 }], "Text",ExpressionUUID->"20b01dd0-0a06-a747-9cb9-2788f866b65c"],
 
 Cell["\<\
-Steph Prime \[CenterDot] counts spotted with Gemini \[CenterDot] Lean count proof, notebook and checks: Claude (Opus 5.5) \[CenterDot] December 2026 \[CenterDot] MIT licence\
+Steph Prime \[CenterDot] counts spotted with Gemini \[CenterDot] Lean count proof, notebook and checks: Claude (Opus 5.5) \[CenterDot] December 2026 \[CenterDot] MIT license\
 \>", "Text",ExpressionUUID->"cf3600b3-71d5-2840-a8ce-c7eceb679037"]
 },
 FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",

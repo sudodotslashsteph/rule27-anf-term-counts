@@ -1,7 +1,7 @@
 # Rule 27: the number of terms in one cell's polynomial
 
 Run the elementary cellular automaton **Rule 27** from independent starting bits,
-and write the centre cell after *t* steps as a polynomial mod 2 in those bits (its
+and write the center cell after *t* steps as a polynomial mod 2 in those bits (its
 algebraic normal form, ANF). Count the terms:
 
 **1, 4, 9, 12, 25, 28, 57, 60, 121, 124, 249, 252, ...**
@@ -12,7 +12,7 @@ For every m ≥ 0:
 - N(2m+1) = 2^(m+3) − 4
 - the degree is t + 2 for every t ≥ 2.
 
-**Why:** compare a cell with its right-hand neighbour two steps later. They differ
+**Why:** compare a cell with its right-hand neighbor two steps later. They differ
 only on a growing pattern of `10` pairs. Every term of that pattern contains a
 variable the earlier cell never sees, so the counts simply add, and the pattern's
 own count is a power of 2.
@@ -51,4 +51,4 @@ As of December 2026 this sequence is not in the OEIS. [`oeis/submission.txt`](oe
 
 Steph Prime. The counts were first spotted with Gemini; the Lean count proof, notebook and checks were written with Claude (Anthropic). Also in [ca-research](https://github.com/sudodotslashsteph/ca-research/tree/main/rule27-term-by-term).
 
-MIT licence.
+MIT license.

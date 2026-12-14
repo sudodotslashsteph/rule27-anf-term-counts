@@ -17,7 +17,7 @@ keywords:
   - integer sequence
   - Lean 4
 abstract: >-
-  The centre cell of elementary cellular automaton Rule 27, written after t steps
+  The center cell of elementary cellular automaton Rule 27, written after t steps
   as a polynomial mod 2 in independent starting bits, has 2^(m+3) - 7 terms at
   t = 2m and 2^(m+3) - 4 terms at t = 2m + 1, and degree t + 2 for t >= 2.
   Includes a two-page proof, a Lean 4 proof of the counts and degree at every

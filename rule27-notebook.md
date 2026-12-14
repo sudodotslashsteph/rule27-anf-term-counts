@@ -6,13 +6,13 @@
 
 Gemini spotted a strange sequence while surveying the 256 elementary rules. Write one cell of Rule 27 as a polynomial over GF(2) in the starting bits, and count its terms after t steps: **1, 4, 9, 12, 25, 28, 57, 60, 121, …** The counts go up by 3, then by about double, then by 3 again.
 
-This notebook computes those polynomials, finds the reason for the pattern, and draws it. The short version: **compare a cell with its right-hand neighbour two steps later.** The two almost always agree. They differ only on a pattern of `10` pairs that grows by one pair every two steps, and that pattern has a power of 2 as its number of terms.
+This notebook computes those polynomials, finds the reason for the pattern, and draws it. The short version: **compare a cell with its right-hand neighbor two steps later.** The two almost always agree. They differ only on a pattern of `10` pairs that grows by one pair every two steps, and that pattern has a power of 2 as its number of terms.
 
 Everything is mod 2: "+" means XOR and multiplication means AND. The proof is in [rule27.md](rule27.md) ([PDF](rule27.pdf)).
 
 ## 1. The rule as a polynomial
 
-Rule 27 looks at left, centre and right cells *p*, *q*, *r*:
+Rule 27 looks at left, center and right cells *p*, *q*, *r*:
 
 ```wl
 RulePlot[CellularAutomaton[27]]
@@ -24,16 +24,16 @@ Its algebraic normal form is 1 + *q* + *qr* + *pr*. Wolfram's `BooleanConvert` w
 BooleanConvert[BooleanFunction[27, {p, q, r}], "ANF"]
 ```
 
-Reading it off by cases is easier: if *r* = 0 the new cell is 1 + *q*, and if *r* = 1 it is 1 + *p*. The right neighbour chooses whether the cell copies its own complement or its left neighbour's.
+Reading it off by cases is easier: if *r* = 0 the new cell is 1 + *q*, and if *r* = 1 it is 1 + *p*. The right neighbor chooses whether the cell copies its own complement or its left neighbor's.
 
 ```wl
 f[p_, q_, r_] := Xor[True, q, q && r, p && r];
 AllTrue[Tuples[{False, True}, 3], f @@ # === BooleanFunction[27, 3] @@ # &]
 ```
 
-## 2. The centre cell after t steps
+## 2. The center cell after t steps
 
-Start with independent bits *x*[-t], …, *x*[t], apply the rule t times, and keep the centre cell. `toPoly` turns Wolfram's ANF into an ordinary polynomial mod 2, so we can count terms and read the degree.
+Start with independent bits *x*[-t], …, *x*[t], apply the rule t times, and keep the center cell. `toPoly` turns Wolfram's ANF into an ordinary polynomial mod 2, so we can count terms and read the degree.
 
 ```wl
 toPoly[e_] := PolynomialMod[e /. {Not -> (1 + # &), Xor -> Plus, And -> Times, True -> 1, False -> 0}, 2];
@@ -69,7 +69,7 @@ GraphicsRow[{
 
 ![Terms and degree for t = 0 to 9](figures/terms-degree.png)
 
-The counts sit on two parallel exponential tracks (grey lines), one for even t and one for odd t. From t = 2 on, the degree climbs by exactly one per step.
+The counts sit on two parallel exponential tracks (gray lines), one for even t and one for odd t. From t = 2 on, the degree climbs by exactly one per step.
 
 ## 3. Two steps later, one cell to the right
 
@@ -107,7 +107,7 @@ pattern[t_] := If[OddQ[t], pP[(t + 3)/2, -(t + 1)/2], qQ[t/2 + 1, 1 - t/2]];
 Table[delta[t] === pattern[t], {t, 1, 7}]
 ```
 
-Each step of the rule turns a P into a Q, and each Q into a P with one more pair. Drawn row by row for t = 1 to 9 (black = 1, white = 0, orange = the two bits that must differ, grey = free; the red outline is site t + 1):
+Each step of the rule turns a P into a Q, and each Q into a P with one more pair. Drawn row by row for t = 1 to 9 (black = 1, white = 0, orange = the two bits that must differ, gray = free; the red outline is site t + 1):
 
 ```wl
 patternRow[t_] := Module[{n, a, b, row = ConstantArray[0, 24]},
@@ -161,8 +161,8 @@ AllTrue[Range[2, 15], Function[t, AllTrue[RandomInteger[1, {200, 2 t + 1}],
    CellularAutomaton[27, #, {{t}}][[1, t + 1]] == leanForm[#, t] &]]]
 ```
 
-[`Rule27Count.lean`](Rule27Count.lean) (Lean 4.14.0, core only, no `sorry`) proves the **term counts and the degree** at every time. `rule27_counts` gives N(2m) = 2^(m+3) − 7 and N(2m+1) = 2^(m+3) − 4 for every m, and `rule27_degree` gives degree t + 2 for every t ≥ 2. Here N(t) is the ANF term count of the centre cell after t steps, computed by the Möbius recursion: peel one variable, then count the part without it plus the XOR part with it.
+[`Rule27Count.lean`](Rule27Count.lean) (Lean 4.14.0, core only, no `sorry`) proves the **term counts and the degree** at every time. `rule27_counts` gives N(2m) = 2^(m+3) − 7 and N(2m+1) = 2^(m+3) − 4 for every m, and `rule27_degree` gives degree t + 2 for every t ≥ 2. Here N(t) is the ANF term count of the center cell after t steps, computed by the Möbius recursion: peel one variable, then count the part without it plus the XOR part with it.
 
 The proof follows section 5: `S_step` and `Qeven_step` are the two pattern identities P → Q → P, `delta_forms` identifies Δ(t) with the pattern at every time, and `cnt_add` and `dg_add` say that counts add and degrees take the maximum when every term of one polynomial contains a variable the other never reads. Both main theorems depend only on the axioms `propext` and `Quot.sound`. The written proof is in [rule27.md](rule27.md).
 
-Steph Prime · counts spotted with Gemini · Lean count proof, notebook and checks: Claude (Opus 5.5) · December 2026 · MIT licence
+Steph Prime · counts spotted with Gemini · Lean count proof, notebook and checks: Claude (Opus 5.5) · December 2026 · MIT license
